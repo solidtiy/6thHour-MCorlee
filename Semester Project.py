@@ -123,23 +123,73 @@ playera = playerattack + partyDict[r]["AtkMod"]
 enemyattack = random.randint(1,20)
 enemya = enemyattack + enemyDict[t]["AtkMod"]
 
-if p:
-    if playera > enemyDict[t]["AC"]:
-        print("Player Attack Hits.")
-    elif playera < enemyDict[t]["AC"]:
-        print("Enemy Attack Miss.")
-    else:
-        print("Player Attack Hits (Tie).")
-else:
-    if enemya > partyDict[r]["AC"]:
-        print("Enemy Attack Hits.")
-    elif enemya < partyDict[r]["AC"]:
-        print("Player Attack Miss.")
-    else:
-        print("Enemy Attack Hits (Tie).")
 
-# 3. If the attack hits, roll damage and subtract it from the target's hit points.
+if p:
+    while True:
+        if playera >= enemyDict[t]["AC"]:
+            print("Player Attack Hits.")
+            if playerattack == 20:
+                print("Player Crit")
+                enemyDict[t]["HP"] -= partyDict[r]["Damage"] * 2
+            else:
+                enemyDict[t]["HP"] -= partyDict[r]["Damage"]
+            print("Enemy Health" ,enemyDict[t]["HP"])
+        else:
+            print("Player Attack Miss.")
+        if enemyDict[t]["HP"]<=0:
+            break
+        if enemya >= partyDict[r]["AC"]:
+            print("Enemy Attack Hits.")
+            if enemyattack == 20:
+                print("Enemy Crit")
+                partyDict[r]["HP"] -= enemyDict[t]["Damage"]*2
+            else:
+                partyDict[r]["HP"] -=enemyDict[t]["Damage"]
+            print("Player Health" ,partyDict[r]["HP"])
+        else:
+            print("Enemy Attack Miss.")
+        if partyDict[r]["HP"]<=0:
+            break
+
+else:
+    while True:
+        if enemya >= partyDict[r]["AC"]:
+            print("Enemy Attack Hits.")
+            if enemyattack == 20:
+                print("Enemy Crit")
+                partyDict[r]["HP"] -= enemyDict[t]["Damage"]*2
+            else:
+                partyDict[r]["HP"] -=enemyDict[t]["Damage"]
+            print("Player Health" ,partyDict[r]["HP"])
+        else:
+            print("Enemy Attack Miss.")
+        if partyDict[r]["HP"]<=0:
+            break
+
+        if playera >= enemyDict[t]["AC"]:
+            print("Player Attack Hits.")
+            if playerattack == 20:
+                print("Player Crit")
+                enemyDict[t]["HP"] -= partyDict[r]["Damage"] * 2
+            else:
+                enemyDict[t]["HP"] -= partyDict[r]["Damage"]
+            print("Enemy Health" ,enemyDict[t]["HP"])
+        else:
+            print("Player Attack Miss.")
+        if enemyDict[t]["HP"]<=0:
+            break
+
+if enemyDict[t]["HP"]<=0:
+    print("You Win!")
+elif partyDict[r]["HP"]<=0:
+    print("You Lose!")
+
+# 3. If the attack hits, roll damage and subtract it from the target's hit points.'
+
+
 
 # 4. The second in initiative rolls to attack (and rolls damage) afterward.
+
+
 
 # 5. Repeat steps 2-5 until one of the characters is dead.
